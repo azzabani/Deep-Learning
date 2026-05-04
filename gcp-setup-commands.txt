@@ -1,0 +1,24 @@
+# Commandes à exécuter après installation de Google Cloud SDK
+
+# 1. Authentification
+gcloud auth login
+
+# 2. Configuration du projet
+gcloud config set project deeplearning
+
+# 3. Installation du plugin GKE
+gcloud components install gke-gcloud-auth-plugin
+
+# 4. Connexion au cluster (ajustez la zone si nécessaire)
+gcloud container clusters get-credentials cluster1 --zone us-central1-c
+
+# 5. Activation des services nécessaires
+gcloud services enable containerregistry.googleapis.com
+gcloud services enable container.googleapis.com
+
+# 6. Configuration Docker pour GCR
+gcloud auth configure-docker
+
+# 7. Vérification de la configuration
+gcloud config list
+kubectl config current-context

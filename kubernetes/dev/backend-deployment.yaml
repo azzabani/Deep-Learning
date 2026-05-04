@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stress-backend-dev
+  namespace: dev
+  labels:
+    app: stress-backend
+    environment: dev
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: stress-backend
+      environment: dev
+  template:
+    metadata:
+      labels:
+        app: stress-backend
+        environment: dev
+    spec:
+      containers:
+      - name: stress-backend
+        image: gcr.io/deeplearning-494313/stress-vocal-backend:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: ENVIRONMENT
+          valueFrom:
+            configMapKeyRef:
+              name: stress-vocal-config-dev
+              key: ENVIRONMENT
+        - name: MODELS_DIR
+          valueFrom:
+            configMapKeyRef:
+              name: stress-vocal-config-dev
+              key: MODELS_DIR
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: stress-vocal-config-dev
+              key: LOG_LEVEL
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stress-backend-service-dev
+  namespace: dev
+spec:
+  selector:
+    app: stress-backend
+    environment: dev
+  ports:
+  - protocol: TCP
+    port: 8000
+    targetPort: 8000
+  type: ClusterIP

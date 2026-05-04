@@ -1,0 +1,12 @@
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+# PyTorch CPU-only — ~250MB au lieu de 755MB (GPU inutile en conteneur sans CUDA)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.2.2+cpu
+joblib==1.4.2
+numpy==1.26.4
+pandas==2.2.2
+praat-parselmouth==0.4.3
+librosa==0.10.2
+scikit-learn==1.4.2
